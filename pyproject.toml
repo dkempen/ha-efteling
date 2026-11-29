@@ -11,19 +11,20 @@ map = [
     "pillow==13.0.0",
 ]
 test = [
-    "pytest-homeassistant==2026.11.0",
+    "pytest-homeassistant==2026.11.2",
     "pytest-cov>=7.1.0",
-]
-minimum-test = [
-    "pytest-homeassistant-custom-component==0.13.181",
-    "josepy<2",
-    "pycares<4.9",
 ]
 dev = [
     { include-group = "test" },
     "ruff==0.17.1",
     "mypy==2.4.1",
     "build",
+    "colorlog>=6.12.0",
+]
+
+[tool.uv]
+environments = [
+    "python_full_version >= '3.14.2'",
 ]
 
 [build-system]

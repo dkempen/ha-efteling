@@ -10,7 +10,12 @@
   "features": {
     "ghcr.io/devcontainers-extra/features/apt-packages:1": {
       "packages": ["ffmpeg", "libturbojpeg0", "libpcap-dev"]
-    }
+    },
+    "ghcr.io/devcontainers/features/node:2.1.2": { "version": "26" },
+    "ghcr.io/va-h/devcontainers-features/uv:1": { "version": "0.13.9" }
+  },
+  "containerEnv": {
+    "UV_PROJECT_ENVIRONMENT": "/home/vscode/.venvs/ha-efteling"
   },
   "customizations": {
     "vscode": {
@@ -19,7 +24,10 @@
         "ms-python.python",
         "ms-python.vscode-pylance",
         "ryanluker.vscode-coverage-gutters",
-        "esbenp.prettier-vscode"
+        "tamasfe.even-better-toml",
+        "esbenp.prettier-vscode",
+        "mhutchie.git-graph",
+        "eamodio.gitlens"
       ],
       "settings": {
         "files.eol": "\n",
@@ -30,8 +38,12 @@
         "files.trimTrailingWhitespace": true,
         "python.analysis.typeCheckingMode": "basic",
         "python.analysis.autoImportCompletions": true,
-        "python.defaultInterpreterPath": "/usr/local/bin/python",
-        "[python]": { "editor.defaultFormatter": "charliermarsh.ruff" }
+        "python.defaultInterpreterPath": "/home/vscode/.venvs/ha-efteling/bin/python",
+        "[python]": { "editor.defaultFormatter": "charliermarsh.ruff" },
+        "python.analysis.extraPaths": [
+          "${workspaceFolder}/config/custom_components"
+        ],
+        "python.analysis.importFormat": "relative"
       }
     }
   }

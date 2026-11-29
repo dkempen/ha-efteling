@@ -12,7 +12,7 @@ CONFIG_COMPONENTS="${CONFIG}/custom_components"
 # Create config directory if not present
 if [[ ! -d "${CONFIG}" ]]; then
     mkdir -p "${CONFIG}"
-    hass --config "${CONFIG}" --script ensure_config
+    uv run --locked --no-sync hass --config "${CONFIG}" --script ensure_config
 fi
 
 # Keep the development integration and installed integrations discoverable.
@@ -24,4 +24,4 @@ if [[ ! -e "${CONFIG_COMPONENTS}/efteling_park" ]]; then
 fi
 
 # Start Home Assistant
-hass --config "${CONFIG}" --debug
+exec uv run --locked --no-sync hass --config "${CONFIG}" --debug

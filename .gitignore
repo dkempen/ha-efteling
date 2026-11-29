@@ -5,6 +5,9 @@ config/
 # Cache files
 *cache*/
 
+# Python environment
+.venv/
+
 # Coverage files
 .coverage*
 coverage.json
