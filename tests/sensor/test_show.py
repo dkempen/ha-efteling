@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import datetime
 from typing import TYPE_CHECKING
 from unittest.mock import AsyncMock, MagicMock, patch
@@ -46,6 +47,43 @@ async def test_show_ignores_equivalent_poi_replacements(
 
         sensor.update_poi(changed_poi)
         write_state.assert_called_once()
+
+
+async def test_show_updates_map_metadata_before_being_added(
+    loaded_entry: MockConfigEntry,
+) -> None:
+    """Update map coordinates without writing state before entity registration."""
+    runtime_data = loaded_entry.runtime_data
+    poi: Poi = runtime_data.poi_coordinator.data["aquanura"]
+    metadata = runtime_data.park_map
+    assert metadata is not None
+
+    updated_metadata = replace(
+        metadata,
+        rotation_degrees=0 if metadata.rotation_degrees != 0 else 90,
+    )
+    sensor = EftelingShowSensor(
+        coordinator=runtime_data.wait_times_coordinator,
+        show_id="aquanura",
+        show_name="Aquanura",
+        poi=poi,
+        map_metadata=metadata,
+    )
+
+    with patch.object(sensor, "async_write_ha_state") as write_state:
+        sensor.update_map_metadata(updated_metadata)
+
+        write_state.assert_not_called()
+
+    attributes = sensor.extra_state_attributes
+    expected_position = updated_metadata.map_position(
+        attributes["latitude"],
+        attributes["longitude"],
+    )
+
+    assert expected_position is not None
+    assert attributes["map_x"] == expected_position[0]
+    assert attributes["map_y"] == expected_position[1]
 
 
 async def test_show_has_stable_identity_and_empty_schedule_is_unknown(

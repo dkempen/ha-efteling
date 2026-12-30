@@ -143,7 +143,9 @@ class EftelingAttractionSensor(
 
         self._map_metadata = metadata
         self._map_position = self._parse_map_position()
-        self.async_write_ha_state()
+
+        if self.hass is not None:
+            self.async_write_ha_state()
 
     @property
     def native_value(self) -> int | str | None:

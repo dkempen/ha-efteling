@@ -148,7 +148,9 @@ class EftelingShowSensor(
 
         self._map_metadata = metadata
         self._map_position = self._parse_map_position()
-        self.async_write_ha_state()
+
+        if self.hass is not None:
+            self.async_write_ha_state()
 
     def _current_entry(self, now: datetime) -> ParsedShowTime | None:
         """Return the latest-starting show that is active at the given time."""
