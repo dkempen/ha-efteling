@@ -1,6 +1,6 @@
 [project]
 name = "ha-efteling"
-version = "0.6.0"
+version = "0.7.0"
 description = "Home Assistant integration for Efteling"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -11,13 +11,13 @@ map = [
     "pillow==13.0.0",
 ]
 test = [
-    "pytest-homeassistant==2026.11.2",
+    "pytest-homeassistant==2026.12.4",
     "pytest-cov>=7.1.0",
 ]
 dev = [
     { include-group = "test" },
-    "ruff==0.17.1",
-    "mypy==2.4.1",
+    "ruff==0.17.8",
+    "mypy==2.5.0",
     "build",
     "colorlog>=6.12.0",
 ]
